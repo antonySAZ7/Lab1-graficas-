@@ -8,15 +8,37 @@ const HEIGHT: u32 = 600;
 
 const BLACK: Color = Rgb([0, 0, 0]);
 const WHITE: Color = Rgb([255, 255, 255]);
-const RED: Color = Rgb([255, 0, 0]);
+const GREEN: Color = Rgb([0, 180, 0]);
 
 fn main() -> Result<(), image::ImageError> {
     let mut image = ImageBuffer::from_pixel(WIDTH, HEIGHT, BLACK);
 
-    let polygon_3 = vec![(377, 249), (411, 197), (436, 249)];
+    let polygon_4 = vec![
+        (413, 177),
+        (448, 159),
+        (502, 88),
+        (553, 53),
+        (535, 36),
+        (676, 37),
+        (660, 52),
+        (750, 145),
+        (761, 179),
+        (672, 192),
+        (659, 214),
+        (615, 214),
+        (632, 230),
+        (580, 230),
+        (597, 215),
+        (552, 214),
+        (517, 144),
+        (466, 180),
+    ];
+    let hole = vec![(682, 175), (708, 120), (735, 148), (739, 170)];
 
-    fill_polygon(&mut image, &polygon_3, RED);
-    draw_polygon_outline(&mut image, &polygon_3, WHITE);
+    fill_polygon(&mut image, &polygon_4, GREEN);
+    fill_polygon(&mut image, &hole, BLACK);
+    draw_polygon_outline(&mut image, &polygon_4, WHITE);
+    draw_polygon_outline(&mut image, &hole, WHITE);
 
     image.save("out.bmp")?;
     image.save("out.png")?;
