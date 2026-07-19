@@ -8,26 +8,15 @@ const HEIGHT: u32 = 600;
 
 const BLACK: Color = Rgb([0, 0, 0]);
 const WHITE: Color = Rgb([255, 255, 255]);
-const YELLOW: Color = Rgb([255, 255, 0]);
+const BLUE: Color = Rgb([0, 0, 255]);
 
 fn main() -> Result<(), image::ImageError> {
     let mut image = ImageBuffer::from_pixel(WIDTH, HEIGHT, BLACK);
 
-    let polygon_1 = vec![
-        (165, 380),
-        (185, 360),
-        (180, 330),
-        (207, 345),
-        (233, 330),
-        (230, 360),
-        (250, 380),
-        (220, 385),
-        (205, 410),
-        (193, 383),
-    ];
+    let polygon_2 = vec![(321, 335), (288, 286), (339, 251), (374, 302)];
 
-    fill_polygon(&mut image, &polygon_1, YELLOW);
-    draw_polygon_outline(&mut image, &polygon_1, WHITE);
+    fill_polygon(&mut image, &polygon_2, BLUE);
+    draw_polygon_outline(&mut image, &polygon_2, WHITE);
 
     image.save("out.bmp")?;
     image.save("out.png")?;
